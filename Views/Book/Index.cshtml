@@ -1,0 +1,78 @@
+@model ks.Models.Book
+<main class="main">
+    <div class="page-title" data-aos="fade">
+        <div class="heading">
+            <div class="container">
+                <div class="row d-flex justify-content-center text-center">
+                    <div class="col-lg-8">
+                        <h1>Đặt phòng trực tuyến</h1>
+                        <p class="mb-0">Nâng cao trải nghiệm tận hưởng giá trị đem lại cho khách hàng là những gì
+                            VivaViVu muốn hướng tới</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container shadow p-5">
+        <div class="row g-2">
+            <div class="col-md-6">
+
+                <img src="~/assets/img/hero-carousel/hero-carousel-2.jpg" alt="" class="flex-img" style="width: 100% ;
+                        height= 300px ; ">
+
+            </div>
+            <div class=" col-md-5">
+                <div class=" form-row ">
+                    <h2>ĐẶT PHÒNG</h2>
+                    <form asp-action="Index" method="post">
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="TenDichVu" class="control-label">Tên Dịch Vụ</label>
+                            <select asp-for="TenDichVu" class="form-select" id="TenDichVu">
+                                <option value="Phòng Vip 1">Phòng VIP 1</option>
+                                <option value="Phòng VIP 2">Phòng VIP 2</option>
+                                <option value="Phòng VIP 3">Phòng VIP 3</option>
+                                <option value="Phòng VIP 4">Phòng VIP 4</option>
+                                <option value="Phòng VIP 5">Phòng VIP 5</option>
+                                <option value="Phòng VIP 6">Phòng VIP 6</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="Name" class="control-label">Họ Và tên</label>
+                            <input asp-for="Name" class="form-control" />
+
+                        </div>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="Phone" class="control-label">Só điện thoại</label>
+                            <input asp-for="Phone" class="form-control" />
+
+                        </div>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="Email" class="control-label">Nhập Email</label>
+                            <input asp-for="Email" class="form-control" />
+                        </div>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="StartDateTime" class="control-label">Ngày đặt phòng</label>
+                            <input asp-for="StartDateTime" type="datetime-local" class="form-control" />
+                        </div>
+
+                        <div class="form-group col-md-6 mb-3">
+                            <label asp-for="EndDateTime" class="control-label">Ngày trả phòng</label>
+                            <input asp-for="EndDateTime" type="datetime-local" class="form-control" />
+                        </div>
+
+                        <a class="btn btn-lg btn-warning p-2 mr-5" href="javascript:history.back()">
+                            <i class="bi bi-arrow-left-circle"></i> Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-lg btn-primary p-2">
+                            Đặt phòng </button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

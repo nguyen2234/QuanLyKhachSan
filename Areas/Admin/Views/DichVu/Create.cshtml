@@ -1,0 +1,48 @@
+﻿@model ks.Models.DichVu
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h2> Dịch Vụ </h2>
+    </div>
+
+    <form method="post" asp-action="Create">
+
+
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label asp-for="TenDichVu">Tên dịch vụ</label>
+                <input type="text" class="form-control mb-3" asp-for="TenDichVu" placeholder="Nhập tên dịch vụ" />
+                <span asp-validation-for="TenDichVu" class="alert-danger"></span>
+            </div>
+        </div>
+        <div class="form-group col-md-6">
+            <label asp-for="Gia">Giá</label>
+            <input type="text" class="form-control mb-3" asp-for="Gia" placeholder="Nhập Giá" />
+            <span asp-validation-for="Gia" class="alert-danger"></span>
+            <div class="form-group col-md-6">
+                <label asp-for="Mieuta">Miêu tả</label>
+                <input type="text" class="form-control mb-3" asp-for="Mieuta" placeholder="Nhập miêu tả" />
+                <span asp-validation-for="Mieuta" class="alert-danger"></span>
+            </div>
+            <label asp-for="Img"> Ảnh </label>
+            <input type="text" class="form-control mb-3" asp-for="Img" placeholder="Nhập link ảnh " />
+            <span asp-validation-for="Img" class="alert-danger"></span>
+        </div>
+
+
+        <div class="form-group col-md-6 mb-3">
+            <label>@Html.CheckBox("IsActive", false)
+                Hiển thị
+            </label>
+        </div>
+        <a class="btn bt-lg btn-warning p-2 mr-5" href="javascript:history.back()">
+            <i class="bi bi-arrow-left-crircle"></i>Quay lại
+        </a>
+        <button type="submit" class="btn btn-lg btn-danger p-1">
+            <i class="bi bi-file-plus-fill"></i> Lưu
+        </button>
+    </form>
+    </div>
+</main>

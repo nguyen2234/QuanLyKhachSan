@@ -1,0 +1,72 @@
+﻿@using ks.Models;
+@model IList<ChiTiet>
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h2>Danh sách chi tiết phòng </h2>
+    </div>
+
+    <p>
+        <a type="button" class="btn btn-success" asp-area="Admin" asp-controller="ChiTiet" asp-action="Create">
+            <i class="bi bi-file-earmark-text me-1"></i>Thêm phòng
+        </a>
+    </p>
+    <section class="section-bg dashboard">
+        <div class="row">
+            <div class="col-12">
+                <div class="card recent-sales overflow-auto">
+                    <div class="card-body mt-4">
+                        <table class="table table-borderless datatable">
+                            <thead>
+                                <tr>
+                                    <th class="col-1 text-center">#</th>
+
+                                    <th class="col-1 text-center">Số Phòng</th>
+                                    <th class="col-1 text-center">Miêu Tả</th>
+                                    <th class="col-6 text-center">Bài viết</th>
+                                    <th class="col-1 text-center">Diện tích</th>
+                                    <th class="col-1 text-center">Số Giường</th>
+                                    <th class="col-1 text-center">Điều hòa</th>
+                                    <th class="col-1 text-center">Phòng tắm</th>
+                                    <th class="col-1 text-center">Ảnh</th>
+                                    <th class="col-2 text-center">Chức năng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <th class="text-center" scope="row">@item.DichVuID</th>
+                                        <th class="text-center">@item.SoPhong</th>
+                                        <th class="text-center">@item.MieuTa</th>
+                                        <td class="text-center">@item.BaiViet</td>
+                                        <td class="text-center">@item.DienTich</td>
+                                        <td class="text-center">@item.SoGiuong</td>
+                                        <td class="text-center">@item.DieuHoa</td>
+                                        <td class="text-center">@item.PhongTam</td>
+                                        <td class="text-center">@item.ImgCT1</td>
+                                        <td class="text-center">
+                                            <a asp-area="Admin" asp-controller="ChiTiet" asp-action="Edit"
+                                                asp-route-id="@item.DichVuID" class="btn btn-primary btn-sm"
+                                                title="Sửa nội dung">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a asp-area="Admin" asp-controller="ChiTiet" asp-action="Delete"
+                                                asp-route-id="@item.DichVuID" class="btn btn-danger btn-sm"
+                                                title="Xoá thông tin">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

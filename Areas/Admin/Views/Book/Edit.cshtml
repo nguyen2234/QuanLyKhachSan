@@ -1,0 +1,57 @@
+@model ks.Models.Book
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h2>Xác nhận sửa </h2>
+    </div>
+    <div class="container shadow p-5">
+        <div class="row pb-2">
+            <h2> Sửa Phòng </h2>
+        </div>
+        <form method="post" asp-action="Edit">
+            <div class="form-row">
+                <div class="form-group col-md-6">ID
+                    <input type="text" class="form-control mb-3" asp-for="BookId" typeof="hidde " />
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="TenDichVu">Dịch vụ</label>
+                    <input type="text" class="form-control mb-3" asp-for="TenDichVu" placeholder="nhập loại dịch vụ" />
+                    <span asp-validation-for="TenDichVu" class="alert-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Name">Tên phòng đã đặt</label>
+                    <input type="text" class="form-control mb-3" asp-for="Name" placeholder="nhập tên phòng" />
+                    <span asp-validation-for="Name" class="alert-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Email">Nhập Email</label>
+                    <input type="text" class="form-control mb-3" asp-for="Email" placeholder="nhập email" />
+                    <span asp-validation-for="Email" class="alert-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Phone">Sđt</label>
+                    <input type="text" class="form-control mb-3" asp-for="Phone" placeholder="nhập sđt" />
+                    <span asp-validation-for="Phone" class="alert-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="StartDateTime">Nhập ngày đầu đặt phòng</label>
+                    <input type="text" class="form-control mb-3" asp-for="StartDateTime" placeholder="nhập ngày" />
+                    <span asp-validation-for="StartDateTime" class="alert-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="EndDateTime">Nhập ngày trả phòng</label>
+                    <input type="text" class="form-control mb-3" asp-for="EndDateTime" placeholder="nhập ngày" />
+                    <span asp-validation-for="EndDateTime" class="alert-danger"></span>
+                </div>
+                <a asp-controller="Book" asp-action="Index" class="btn btn-lg btn-warning p-2">
+                    <i class="bi bi-arrow-left-circle"></i>
+                    Trở lại </a>
+                <button type="submit" class="btn btn-lg btn-primary p-2">
+                    <i class="bi bi-file-plus-fill"></i>
+                    Lưu thông tin </button>
+        </form>
+
+    </div>
+</main>

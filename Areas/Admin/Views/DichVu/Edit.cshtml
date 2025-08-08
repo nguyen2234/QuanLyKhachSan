@@ -1,0 +1,50 @@
+﻿@model ks.Models.DichVu
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+<main id="main" class="main">
+    <div class="pagetitle">
+        <h2>Xác nhận sửa </h2>
+    </div>
+    <div class="container shadow p-5">
+        <div class="row pb-2">
+            <h2> Sửa dịch vụ </h2>
+        </div>
+        <form method="post" asp-action="Edit">
+            <div class="form-row">
+                <div class="form-group col-md-6">ID
+                    <input type="text" class="form-control mb-3" asp-for="DichVuID" typeof="hidde " />
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="TenDichVu">Tên dịch vụ</label>
+                    <input type="text" class="form-control mb-3" asp-for="TenDichVu" placeholder="nhập tên dịch vụ" />
+                    <span asp-validation-for="TenDichVu" class="alert-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Gia">Nhập giá</label>
+                    <input type="text" class="form-control mb-3" asp-for="Gia" placeholder="nhập giá" />
+                    <span asp-validation-for="Gia" class="alert-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Mieuta">Miêu tả</label>
+                    <input type="text" class="form-control mb-3" asp-for="Mieuta" placeholder="nhập miêu tả" />
+                    <span asp-validation-for="Mieuta" class="alert-danger"></span>
+                </div>
+                <div class="form-group col-md-6">
+                    <label asp-for="Img">Ảnh</label>
+                    <input type="text" class="form-control mb-3" asp-for="Img" placeholder="nhập link ảnh" />
+                    <span asp-validation-for="Img" class="alert-danger"></span>
+                </div>
+                <div class="form-group mt-3 mb-5">
+                    <label>
+                        @Html.CheckBox("IsActive", Model.IsActive)
+                        hiện thị
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-lg btn-primary p-2"><i
+                        class="bi bi-file-plus-fill"></i>Lưu</button>
+                <a asp-controller="DichVu" asp-action="Index" class="btn btn-lg btn-warning p-2">Quay lại</a>
+        </form>
+    </div>
+</main>

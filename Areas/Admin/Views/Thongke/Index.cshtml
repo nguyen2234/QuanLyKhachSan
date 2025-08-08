@@ -1,0 +1,79 @@
+@using ks.Models
+@model IList<ThongKe>
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<body>
+    <header id="header" class="header fixed-top d-flex align-items-center">
+        <div class="search-bar">
+            <form class="search-form d-flex align-items-center" method="POST" action="#">
+                <input type="text" name="query" placeholder="Search" title="Nhập từ khóa">
+                <button type="submit" title="Search"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+    </header>
+
+    <main id="main" class="main">
+        <!-- End Search Bar -->
+
+        <div class="pagetitle">
+            <a asp-action="ExportExcel" class="btn btn-success">Xuất Excel</a>
+
+        </div><!-- End Page Title -->
+
+        <section class="section">
+            <div class="row">
+                <div class="col-lg-12">
+
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Thống kê</h5>
+
+                            <!-- Table with stripped rows -->
+                            <table class="table datatable">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            ID
+                                        </th>
+                                        <th>Tên tài khoản</th>
+                                        <th>Tên khách hàng</th>
+                                        <th>Tên dịch vụ</th>
+                                        <th>Số điện thoại</th>
+                                        <th>Emai</th>
+
+                                        <th data-type="date" data-format="YYYY/DD/MM">Ngày đặt</th>
+                                        <th data-type="date" data-format="YYYY/DD/MM">Ngày trả</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var t in Model)
+                                    {
+                                        <tr>
+                                            <td>@t.userid</td>
+                                            <td>@t.username</td>
+                                            <td>@t.Name</td>
+                                            <td>@t.TenDichVu</td>
+                                            <td>@t.Phone</td>
+                                            <td>@t.Email</td>
+                                            <td>@t.StartDateTime</td>
+                                            <td>@t.EndDateTime</td>
+                                        </tr>
+                                    }
+
+
+                                </tbody>
+                            </table>
+                            <!-- End Table with stripped rows -->
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main><!-- End #main -->
+
+</body>
